@@ -181,7 +181,7 @@ def course_summary(course):
     return {"slug": course.slug, "title": course.title, "description": course.description,
             "track": course.track, "level": course.level, "lesson_count": len(course.content["lessons"]),
             "prerequisites": course.content["prerequisites"], "objectives": course.content["objectives"],
-            **{key: course.content[key] for key in ("programme", "module", "level_title") if key in course.content}}
+            **{key: course.content[key] for key in ("programme", "module", "level_title", "academy") if key in course.content}}
 
 
 def find_course(session, slug):

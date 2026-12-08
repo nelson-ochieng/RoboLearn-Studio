@@ -95,3 +95,35 @@ test('opens the structured robotics programme and its ultrasonic practical',asyn
   await page.getByRole('link',{name:'Open breadboard project'}).click()
   await expect(page.getByRole('heading',{name:'Electronics workbench'})).toBeVisible()
 })
+
+test('browses programming tutorials, runs an example and opens the reference',async({page})=>{
+  await page.goto('/programming')
+  await page.getByLabel('Find a course').fill('JavaScript')
+  await page.getByRole('link',{name:'Study JavaScript',exact:true}).click()
+  await expect(page.getByRole('heading',{name:'Lesson plan',exact:true})).toBeVisible()
+  await page.getByRole('button',{name:'Examples',exact:true}).click()
+  await page.getByRole('button',{name:'Run example',exact:true}).first().click()
+  await expect(page.locator('pre').first()).toHaveText('12 false')
+  await page.getByRole('button',{name:'Exercises',exact:true}).click()
+  await page.getByRole('button',{name:'Open tutorial checkpoint'}).nth(1).click()
+  await expect(page.getByRole('heading',{name:'Branches and iteration'})).toBeVisible()
+  await page.getByRole('button',{name:'Reference',exact:true}).click()
+  await expect(page.getByRole('link',{name:/MDN JavaScript Guide/})).toHaveAttribute('href',/developer.mozilla.org/)
+})
+
+test('finds an AI course and opens its training practical',async({page})=>{
+  await page.goto('/ai')
+  await page.getByLabel('Find a course').fill('regression')
+  await page.getByRole('link',{name:'Study Machine learning regression',exact:true}).click()
+  await expect(page.getByText(/Academy-ai-foundations/i)).toBeVisible()
+  await page.getByRole('link',{name:'Open AI Training Studio'}).click()
+  await expect(page.getByRole('heading',{name:'AI Training Studio'})).toBeVisible()
+})
+
+test('opens a classification practical with usable labelled data',async({page})=>{
+  await page.goto('/learn/academy-ai-classification')
+  await page.getByRole('link',{name:'Open AI Training Studio'}).click()
+  await expect(page.getByLabel('Algorithm')).toHaveValue('logistic')
+  await expect(page.getByLabel('Target column')).toHaveValue('Alert')
+  await expect(page.getByLabel('CSV data')).toHaveValue(/^Moisture,Temperature,Alert\n/)
+})

@@ -1,7 +1,9 @@
 export type User = {id:number; name:string; email:string; role:string; preferences:{theme?:string;interest?:string}}
-export type Course = {slug:string; title:string; description:string; track:string; level:number; lesson_count:number; objectives:string[]; prerequisites:string[]; programme?:string; module?:number; level_title?:string}
+export type Academy = {title:string; runtime:string; extension:string; reference:{label:string;url:string}; project:string}
+export type LessonPlan = {objective:string;minutes:number;expected:string;path:string|null;steps:string[]}
+export type Course = {slug:string; title:string; description:string; track:string; level:number; lesson_count:number; objectives:string[]; prerequisites:string[]; programme?:string; module?:number; level_title?:string; academy?:Academy}
 export type PracticalGuide = {title:string;materials:string;steps:string[];expected:string;troubleshoot:string;mode:string;path:string|null;walkthrough:string[]}
-export type Lesson = {title:string; body:string; code:string; practical:string; prompt:string; choices:string[]; lab?:string|null; review?:boolean; guide?:PracticalGuide}
+export type Lesson = {title:string; body:string; code:string; practical:string; prompt:string; choices:string[]; lab?:string|null; review?:boolean; guide?:PracticalGuide; plan?:LessonPlan}
 export type CourseDetail = Course & {lessons:Lesson[]}
 export type Progress = {courses:Record<string,number>; history:{course:string; lesson:number; score:number; when:string}[];certificates:{course:string;code:string;issued:string}[]}
 export type Project = {id:number;title:string;language:string;files:Record<string,string>;repository:string}

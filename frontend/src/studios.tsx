@@ -1,4 +1,5 @@
 import {FormEvent,useEffect,useRef,useState} from 'react'
+import {useSearchParams} from 'react-router-dom'
 import * as THREE from 'three'
 import {STLExporter} from 'three/addons/exporters/STLExporter.js'
 import {api,download,User} from './api'
@@ -7,10 +8,29 @@ type Preview = {columns:string[];rows:number;preview:number[][];removed:number}
 type Experiment = {id:number;algorithm:string;metrics:Record<string,number>;predictions:number[];actual?:number[];train_rows:number;test_rows:number;model:Record<string,unknown>}
 const sample = 'Hours,Score\n' + Array.from({length:24},(_,i)=>[i+1,38+i*2+(i%3)].join(',')).join('\n')
 
+const classificationSample='Moisture,Temperature,Alert\n'+Array.from({length:40},(_,i)=>{
+  const moisture=10+(i*7)%40, temperature=18+(i*11)%16
+  return [moisture,temperature,Number(moisture<30)].join(',')
+}).join('\n')
+const clusteringSample='Temperature,Humidity\n'+Array.from({length:30},(_,i)=>{
+  const group=Math.floor(i/10)
+  return [18+group*6+(i%4),35+group*13+(i%5)].join(',')
+}).join('\n')
+const trainingSamples={
+  regression:{label:'Study scores · regression',csv:sample,algorithm:'linear',target:'Score'},
+  classification:{label:'Greenhouse alert · classification',csv:classificationSample,algorithm:'logistic',target:'Alert'},
+  clustering:{label:'Climate groups · clustering',csv:clusteringSample,algorithm:'kmeans',target:''},
+  neural:{label:'Greenhouse alert · neural network',csv:classificationSample,algorithm:'mlp',target:'Alert'},
+} as const
+
 export function Training({user}:{user:User|null}) {
-  const [csv,setCsv]=useState(sample)
-  const [algorithm,setAlgorithm]=useState('linear')
-  const [target,setTarget]=useState('Score')
+  const [params]=useSearchParams()
+  const key=params.get('sample')
+  const initial=key&&Object.hasOwn(trainingSamples,key)?key as keyof typeof trainingSamples:'regression'
+  const [dataset,setDataset]=useState(initial)
+  const [csv,setCsv]=useState<string>(trainingSamples[initial].csv)
+  const [algorithm,setAlgorithm]=useState<string>(trainingSamples[initial].algorithm)
+  const [target,setTarget]=useState<string>(trainingSamples[initial].target)
   const [complexity,setComplexity]=useState(3)
   const [split,setSplit]=useState(.25)
   const [drop,setDrop]=useState(false)
@@ -31,7 +51,15 @@ export function Training({user}:{user:User|null}) {
     finally {setBusy(false)}
   }
   return <><h1>AI Training Studio</h1><p>Train Scikit-learn models on your CPU. The worker measures performance on held-out data. CSV limit is 400,000 characters and 5,000 rows.</p>
-    <div className="grid"><section className="card"><h2>Dataset</h2><label>Upload numeric CSV<input type="file" accept=".csv,text/csv" onChange={async event=>{
+    <div className="grid"><section className="card"><h2>Dataset</h2>
+    <div className="row"><label>Practice dataset<select value={dataset} onChange={event=>setDataset(event.target.value as keyof typeof trainingSamples)}>
+      {Object.entries(trainingSamples).map(([id,entry])=><option key={id} value={id}>{entry.label}</option>)}
+    </select></label><button type="button" disabled={busy} onClick={()=>{
+      const entry=trainingSamples[dataset]
+      setCsv(entry.csv);setAlgorithm(entry.algorithm);setTarget(entry.target);setPreview(undefined);setMessage('')
+    }}>Load practice dataset</button></div>
+    <p className="muted">Practice datasets are synthetic. Use them to learn the workflow.</p>
+    <label>Upload numeric CSV<input type="file" accept=".csv,text/csv" onChange={async event=>{
       const file=event.target.files?.[0]
       if (!file) return
       if (file.size>400000) {setMessage('The file exceeds 400 KB.');return}

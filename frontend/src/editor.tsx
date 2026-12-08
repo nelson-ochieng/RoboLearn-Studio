@@ -76,7 +76,7 @@ export function Programming({user}:{user:User|null}) {
       setFeedback('Saved to your portfolio.')
     } catch (error) { setFeedback(String(error)) }
   }
-  return <><h1>Programming Academy</h1><p className="muted">Edit and run JavaScript in an isolated browser worker. Other languages provide editing and source export. Only the active JavaScript file runs.</p>
+  return <><h2 id="code-workspace">Code workspace</h2><p className="muted">Edit and run JavaScript in an isolated browser worker. Other languages provide editing and source export. Only the active JavaScript file runs.</p>
     <div className="card"><div className="row"><label>Project title<input value={draft.title} maxLength={100} onChange={event=>update({...draft,title:event.target.value})}/></label>
       <label>Language<select value={draft.language} onChange={event=>update({...draft,language:event.target.value})}>{languages.map(([name])=><option key={name}>{name}</option>)}</select></label>
       <label>GitHub repository<input placeholder="https://github.com/owner/repo" value={draft.repository} onChange={event=>update({...draft,repository:event.target.value})}/></label></div>

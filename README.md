@@ -26,6 +26,10 @@ If Windows blocks local scripts, open the file to review it, then invoke it usin
 
 Start in Learning Paths or open the JavaScript, Arduino, or Robotics tutorial from its academy. Use the topic list or the previous and next controls, run examples, then enrol to record checkpoint results. The Arduino and Robotics tutorials link directly to the matching digital input, analogue sensor, or ultrasonic lab. See [Hardware labs](docs/LABS.md) for the wiring and physical build procedure.
 
+## Programming and AI academies
+
+Browse language tutorials, AI lesson plans, exercises and references in the two academy pages. See the [academy guide](docs/ACADEMY.md).
+
 ## Robotics curriculum
 
 Open **Robotics Laboratory** to begin the six-level curriculum. The [learner guide](docs/ROBOTICS-CURRICULUM.md) explains how to study a module and complete its practical.

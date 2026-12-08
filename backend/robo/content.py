@@ -1,5 +1,6 @@
 """Original learning content distributed under the project licence."""
 
+from .academy_courses import build_academy_courses
 from .tutorials import TUTORIALS
 from .robotics_curriculum import build_robotics_courses
 
@@ -83,3 +84,4 @@ def seed_courses():
                    content={"objectives": [description], "prerequisites": [], "lessons": lessons})
     yield from TUTORIALS
     yield from build_robotics_courses()
+    yield from build_academy_courses()

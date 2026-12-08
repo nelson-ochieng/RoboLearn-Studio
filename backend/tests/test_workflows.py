@@ -126,3 +126,28 @@ def test_robotics_checkpoint_unlocks_next_module(client):
     assert client.post(second + "/enrol").status_code == 409
     assert client.post(first + "/lessons/5/answer", json={"option": 0}).json()["passed"] is True
     assert client.post(second + "/enrol").status_code == 200
+
+
+def test_academies_have_full_editor_coverage_and_course_plans(client):
+    courses = [course for course in client.get("/api/courses").json() if "academy" in course]
+    language_slugs = {"javascript", "python", "typescript", "java", "c", "cpp", "csharp", "php", "go",
+                      "rust", "kotlin", "swift", "dart", "ruby", "r", "sql", "html", "css", "bash",
+                      "powershell", "arduino", "micropython"}
+    assert {course["slug"].removeprefix("academy-programming-") for course in courses
+            if course["track"] == "programming"} == language_slugs
+    assert sum(course["track"] == "ai" for course in courses) == 11
+    for course in courses:
+        detail = client.get("/api/courses/" + course["slug"]).json()
+        assert detail["academy"]["reference"]["url"].startswith("https://")
+        assert len(detail["lessons"]) == 4
+        assert detail["lessons"][-1]["title"] == "Project and review"
+        for lesson in detail["lessons"]:
+            assert "answer" not in lesson
+            assert len(lesson["choices"]) == 3
+            assert len(lesson["plan"]["steps"]) == 3
+    js = client.get("/api/courses/academy-programming-javascript").json()
+    assert js["lessons"][0]["lab"] == "javascript"
+    assert "12 false" == js["lessons"][0]["plan"]["expected"]
+    ai = client.get("/api/courses/academy-ai-regression").json()
+    assert ai["lessons"][0]["plan"]["path"] == "/training"
+    assert ai["prerequisites"] == ["academy-ai-foundations"]
