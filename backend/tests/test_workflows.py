@@ -1,0 +1,84 @@
+from pathlib import Path
+
+from conftest import register
+from robo.db import Session, User
+
+
+def test_enrolment_grading_pdf_and_login(client):
+    assert client.get("/api/progress").status_code == 401
+    assert register(client).status_code == 201
+    course = client.get("/api/courses/programming-explorer").json()
+    assert "answer" not in course["lessons"][0]
+    url = "/api/courses/programming-explorer"
+    assert client.post(url + "/enrol").json()["cursor"] == 0
+    assert client.post(url + "/lessons/1/answer", json={"option": 1}).status_code == 409
+    assert client.post(url + "/lessons/0/answer", json={"option": 0}).json() == {"passed": False, "cursor": 0}
+    assert client.get("/api/progress").json()["certificates"] == []
+    assert client.post(url + "/lessons/0/answer", json={"option": 1}).json()["cursor"] == 1
+    assert client.post("/api/auth/logout").status_code == 204
+    assert client.get("/api/progress").status_code == 401
+    assert client.post("/api/auth/login", json={"email": "learner@example.org", "password": "secure-local-test-123"}).status_code == 200
+    assert client.get("/api/progress").json()["courses"]["programming-explorer"] == 1
+    assert client.post(url + "/lessons/1/answer", json={"option": 1}).json()["cursor"] == 2
+    client.post(url + "/lessons/1/answer", json={"option": 1})
+    records = client.get("/api/progress").json()["certificates"]
+    assert len(records) == 1
+    code = records[0]["code"]
+    assert client.get(f"/api/certificates/{code}").json()["course"] == "Programming Academy"
+    pdf = client.get(f"/api/certificates/{code}/pdf")
+    assert pdf.headers["content-type"] == "application/pdf"
+    assert pdf.content.startswith(b"%PDF-")
+
+
+def test_admin_project_ownership_and_origin(client):
+    student = register(client).json()
+    assert client.get("/api/admin").status_code == 403
+    payload = {"title": "Lab", "language": "JavaScript", "files": {"main.js": "print(1)"}}
+    project = client.put("/api/projects/0", json=payload).json()
+    assert client.put("/api/projects/0", json=payload | {"files": {"../bad": ""}}).status_code == 422
+    assert client.post("/api/auth/logout", headers={"Origin": "https://untrusted.example"}).status_code == 403
+    assert client.post("/api/auth/logout").status_code == 204
+    admin = register(client, "owner@example.org").json()
+    assert client.put(f"/api/projects/{project['id']}", json=payload).status_code == 404
+    with Session.begin() as session:
+        session.get(User, admin["id"]).role = "administrator"
+    assert client.get("/api/admin").json()["counts"]["users"] == 2
+    assert client.put(f"/api/admin/users/{student['id']}/instructor").json()["role"] == "instructor"
+    course = {"slug":"new-course","level":1,"title":"New course","description":"Authoring test",
+              "track":"math","objectives":["Learn"],"lessons":[{"title":"Adding","body":"Combining two quantities gives a sum.",
+              "practical":"Add the values.","prompt":"One plus one?","choices":["2","3"],"answer":0}]}
+    assert client.post("/api/staff/courses", json=course).status_code == 201
+    assert client.get("/api/courses/new-course").status_code == 200
+
+
+def test_numeric_upload_real_training_and_save(client):
+    register(client)
+    csv = (Path(__file__).parents[2] / "samples/study-scores.csv").read_text()
+    payload = {"csv": csv, "target": "Score", "algorithm": "linear"}
+    assert client.post("/api/training/preview", json=payload).json()["rows"] == 24
+    assert client.post("/api/training/preview", json=payload | {"csv": "Hours,Score\n1,broken"}).status_code == 422
+    response = client.post("/api/training", json=payload)
+    assert response.status_code == 200, response.text
+    run = response.json()
+    assert run["train_rows"] == 18 and run["test_rows"] == 6
+    assert .9 < run["metrics"]["r2"] < 1
+    assert len(run["predictions"]) == 6
+    assert client.get("/api/training").json()[0]["id"] == run["id"]
+
+
+def test_dataset_csv_error_and_limit(client):
+    register(client)
+    assert client.post("/api/training/preview", json={"csv": 'A,B\n"1,2', "algorithm":"kmeans"}).status_code == 422
+    assert client.post("/api/training/preview", content=b"x" * 1_000_001).status_code == 413
+
+
+def test_prediction_from_saved_model(client):
+    register(client)
+    csv = "X,Y\n" + "\n".join(f"{x},{2*x+3}" for x in range(20))
+    response = client.post("/api/training", json={"csv": csv, "target":"Y", "algorithm":"linear"})
+    url = f"/api/training/{response.json()['id']}/predict"
+    assert abs(client.post(url, json={"values":[50]}).json()["prediction"] - 103) < 1e-8
+    assert client.post(url, json={"values":[50, 2]}).status_code == 422
+    client.post("/api/auth/logout")
+    register(client, "different@example.org")
+    assert client.post(url, json={"values":[50]}).status_code == 404

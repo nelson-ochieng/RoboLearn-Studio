@@ -1,0 +1,23 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "webots://projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "webots://projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "webots://projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "webots://projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+
+WorldInfo {
+  basicTimeStep 32
+}
+Viewpoint {
+  orientation 0.39 0.21 0.896 1.13
+  position 0.9 -1.2 1.1
+}
+TexturedBackground {}
+TexturedBackgroundLight {}
+Floor {
+  size 4 4
+}
+E-puck {
+  translation 0 0 0
+  controller "drive"
+}
