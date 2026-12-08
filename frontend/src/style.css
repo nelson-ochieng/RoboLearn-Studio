@@ -40,3 +40,8 @@ table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.45rem;b
 .bench-terminal{cursor:crosshair}
 .bench-terminal:hover,.bench-terminal:focus{stroke:#ffffff;stroke-width:2}
 @media(max-width:800px){.bench-layout{grid-template-columns:1fr}.bench-library{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.bench-library h2,.bench-library p{grid-column:1/-1}}
+
+.bench-thumbnail{flex:none;object-fit:contain;border-radius:.25rem;background:#f5f7fa}
+.bench-reference{display:flex;gap:1rem;align-items:center;margin:.75rem 0;padding:.65rem;border:1px solid #304962;border-radius:.55rem}
+.bench-reference img{width:min(32%,160px);height:106px;object-fit:contain;background:#f5f7fa;border-radius:.35rem}
+.bench-reference figcaption{font-size:.88rem}

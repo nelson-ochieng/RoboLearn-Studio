@@ -5,6 +5,7 @@ import {Circuit,initialValue,isBreadboard,key,Kind,palette,parseCircuit,parts,pi
 import {analyze} from './netlist'
 import {projectCircuit,projects,troubleshooting} from './projects'
 import {makeSimulation} from './simulator'
+import {componentPhotos} from './component-photos'
 
 type Reading=ReturnType<ReturnType<typeof makeSimulation>['step']>
 type Point={x:number;y:number}
@@ -38,6 +39,7 @@ export function Workbench() {
   const analysis=useMemo(()=>analyze(circuit),[circuit])
   const components=useMemo(()=>new Map(circuit.parts.map(part=>[part.id,part])),[circuit.parts])
   const part=components.get(selection)
+  const reference=part&&componentPhotos[part.kind]
 
   function reset() {setRunning(false);engine.current=null;setReading(undefined)}
   function change(next:Circuit) {reset();setCircuit(next)}
@@ -130,7 +132,8 @@ export function Workbench() {
     </div>
     <div className="bench-layout">
       <aside className="card bench-library"><h2>Components</h2><p className="muted">Drag to the canvas or click to add.</p>
-        {(Object.keys(parts) as Kind[]).map(kind=><button key={kind} draggable onDragStart={event=>event.dataTransfer.setData('application/x-robo-part',kind)} onClick={()=>add(kind)}>{parts[kind].label}</button>)}
+        {(Object.keys(parts) as Kind[]).map(kind=><button key={kind} draggable onDragStart={event=>event.dataTransfer.setData('application/x-robo-part',kind)} onClick={()=>add(kind)}>{componentPhotos[kind]&&<img className="bench-thumbnail" src={componentPhotos[kind]?.src} alt="" aria-hidden="true" width={40} height={32} draggable={false}/>}
+          <span>{parts[kind].label}</span></button>)}
       </aside>
       <section className="card bench-panel">
         <div className="row">
@@ -188,6 +191,12 @@ export function Workbench() {
         {terminal&&<p>Terminal <strong>{terminal}</strong></p>}
         {part&&<div className="row"><strong>{parts[part.kind].label}</strong><button onClick={()=>setCircuit({...circuit,parts:circuit.parts.map(item=>item.id===part.id?{...item,rotation:(item.rotation+90)%360}:item)})}>Rotate 90°</button>
           <button onClick={()=>{change({...circuit,parts:circuit.parts.filter(item=>item.id!==part.id),wires:circuit.wires.filter(item=>item.a.part!==part.id&&item.b.part!==part.id)});setSelection('');setPending(null);setReconnect('');setWire('')}}>Delete component</button></div>}
+        {reference&&<figure className="bench-reference">
+          <img src={reference.src} alt={reference.description}/>
+          <figcaption><strong>{reference.description}</strong><br/>Hardware reference. Use the labelled canvas terminals for wiring.<br/>
+            <a href={'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(reference.file)} target="_blank" rel="noreferrer">{reference.author} · {reference.license}</a>
+          </figcaption>
+        </figure>}
         {selectedWire&&<div className="row"><span>{selectedWire.a.pin} → {selectedWire.b.pin}</span><button onClick={()=>{setPending(selectedWire.a);setMode('wire');setReconnect(wire);setStatus('Select the new wire endpoint.')}}>Reconnect wire</button>
           <button onClick={()=>{change({...circuit,wires:circuit.wires.filter(item=>item.id!==wire)});setWire('')}}>Delete wire</button></div>}
         {status&&<p role="status">{status}</p>}
