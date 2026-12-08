@@ -1,4 +1,4 @@
-import { avrInstruction, AVRIOPort, AVRTimer, AVRUSART, CPU, portBConfig, portDConfig, timer0Config, timer1Config, timer2Config, usart0Config } from 'avr8js'
+import { adcConfig, AVRADC, avrInstruction, AVRIOPort, AVRTimer, AVRUSART, CPU, PinState, portBConfig, portDConfig, timer0Config, timer1Config, timer2Config, usart0Config } from 'avr8js'
 
 export const sampleHex = ':08000000259A2D9AFFCF0000A4\n:00000001FF'
 
@@ -30,18 +30,54 @@ export class Uno {
   readonly cpu:CPU
   private readonly portB:AVRIOPort
   private readonly portD:AVRIOPort
+  private readonly adc:AVRADC
+  private readonly external=new Map<number,boolean>()
   serial = ''
   constructor(hex:string) {
     this.cpu = new CPU(loadHex(hex))
     this.portB = new AVRIOPort(this.cpu,portBConfig)
     this.portD = new AVRIOPort(this.cpu,portDConfig)
+    this.portD.addListener(()=>this.syncInputs(0,7))
+    this.portB.addListener(()=>this.syncInputs(8,13))
+    this.adc = new AVRADC(this.cpu, adcConfig)
     for (const config of [timer0Config,timer1Config,timer2Config]) new AVRTimer(this.cpu,config)
     const serial = new AVRUSART(this.cpu,usart0Config,16_000_000)
     serial.onByteTransmit = value => { this.serial = (this.serial + String.fromCharCode(value)).slice(-4000) }
-    this.press(false)
   }
-  led(pin=13) { return this.portB.pinState(pin - 8) === 1 }
-  press(pressed:boolean) { this.portD.setPin(2,!pressed) }
+  private digitalPin(pin:number) {
+    if (!Number.isInteger(pin) || pin < 0 || pin > 13) throw new Error('Invalid digital pin')
+    return pin < 8 ? {port:this.portD,bit:pin} : {port:this.portB,bit:pin-8}
+  }
+  led(pin=13) {
+    const {port,bit}=this.digitalPin(pin)
+    return port.pinState(bit) === PinState.High
+  }
+  private syncInput(pin:number) {
+    const {port,bit}=this.digitalPin(pin)
+    port.setPin(bit,this.external.get(pin) ?? (port.pinState(bit) === PinState.InputPullUp))
+  }
+  private syncInputs(first:number,last:number) {
+    for(let pin=first;pin<=last;pin++) this.syncInput(pin)
+  }
+  drivePin(pin:number, value:boolean|null) {
+    this.digitalPin(pin)
+    if(value===null) this.external.delete(pin)
+    else this.external.set(pin,value)
+    this.syncInput(pin)
+  }
+  press(pressed:boolean) { this.drivePin(2, pressed ? false : null) }
+  onOutput(pin:number, listener:(high:boolean)=>void) {
+    const {port}=this.digitalPin(pin)
+    let high=this.led(pin)
+    port.addListener(()=>{
+      const next=this.led(pin)
+      if(next!==high){high=next;listener(high)}
+    })
+  }
+  setAnalogVoltage(channel:number, voltage:number) {
+    if (!Number.isInteger(channel) || channel < 0 || channel > 5) throw new Error('Invalid analog channel')
+    this.adc.channelValues[channel] = Math.max(0,Math.min(5,voltage))
+  }
   step(cycles:number) {
     const until = this.cpu.cycles + cycles
     while (this.cpu.cycles < until) {

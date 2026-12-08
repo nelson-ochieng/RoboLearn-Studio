@@ -60,3 +60,26 @@ test('exports chassis geometry and retains local notes',async({page})=>{
   await page.reload()
   await expect(page.getByLabel('Offline notes')).toHaveValue('Wheel diameter measured before assembly.')
 })
+
+test('browses tutorial topics and edits and runs an inline example',async({page})=>{
+  await page.goto('/learn/javascript-tutorial')
+  await page.getByRole('button',{name:/Variables and data types/}).click()
+  await expect(page.getByRole('heading',{name:'Variables and data types'})).toBeVisible()
+  await page.getByLabel('JavaScript example').fill('print(5 * 6)')
+  await page.getByRole('button',{name:'Run example'}).click()
+  await expect(page.locator('pre').first()).toHaveText('30')
+  await page.getByRole('button',{name:'Next lesson'}).click()
+  await expect(page.getByRole('heading',{name:'Operators and conditions'})).toBeVisible()
+})
+
+test('opens the Arduino practical and checks the wired analog input',async({page})=>{
+  await page.goto('/learn/arduino-tutorial')
+  await page.getByRole('button',{name:/Analogue inputs and voltage/}).click()
+  await page.getByRole('link',{name:'Open practical lab'}).click()
+  await page.getByLabel('Potentiometer position').fill('5')
+  await page.getByRole('button',{name:'Run',exact:true}).click()
+  await expect(page.getByText('LED on',{exact:true})).toBeVisible()
+  await page.getByLabel('Potentiometer wiper pin').selectOption('1')
+  await page.getByRole('button',{name:'Run',exact:true}).click()
+  await expect(page.getByText('LED off',{exact:true})).toBeVisible()
+})

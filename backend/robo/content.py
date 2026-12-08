@@ -1,5 +1,7 @@
 """Original learning content distributed under the project licence."""
 
+from .tutorials import TUTORIALS
+
 TRACKS = [
     ("programming", "Programming Academy", "Reason about programs by tracing state.",
      "Variables and decisions",
@@ -78,3 +80,4 @@ def seed_courses():
         ]
         yield dict(slug=track + "-explorer", track=track, title=title, description=description, level=1,
                    content={"objectives": [description], "prerequisites": [], "lessons": lessons})
+    yield from TUTORIALS

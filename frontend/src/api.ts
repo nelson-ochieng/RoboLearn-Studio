@@ -1,6 +1,6 @@
 export type User = {id:number; name:string; email:string; role:string; preferences:{theme?:string;interest?:string}}
 export type Course = {slug:string; title:string; description:string; track:string; level:number; lesson_count:number; objectives:string[]; prerequisites:string[]}
-export type Lesson = {title:string; body:string; code:string; practical:string; prompt:string; choices:string[]}
+export type Lesson = {title:string; body:string; code:string; practical:string; prompt:string; choices:string[]; lab?:string|null}
 export type CourseDetail = Course & {lessons:Lesson[]}
 export type Progress = {courses:Record<string,number>; history:{course:string; lesson:number; score:number; when:string}[];certificates:{course:string;code:string;issued:string}[]}
 export type Project = {id:number;title:string;language:string;files:Record<string,string>;repository:string}

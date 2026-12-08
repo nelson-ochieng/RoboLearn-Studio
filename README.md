@@ -2,7 +2,7 @@
 
 **Learn. Code. Build. Simulate. Train. Innovate.**
 
-RoboLearn Studio is a local technology learning application. It includes assessed courses, a browser coding workspace, an AVR firmware lab, a Webots controller project, a tabular machine-learning studio, and a chassis visualisation and export tool.
+RoboLearn Studio is a local technology learning application. It includes assessed courses, a browser coding workspace, guided Arduino wiring labs with AVR firmware execution, a Webots controller project, a tabular machine-learning studio, and a chassis visualisation and export tool.
 
 ## Start on Windows 11
 
@@ -21,6 +21,10 @@ Open [RoboLearn Studio](http://127.0.0.1:8000). Register a learner account and o
 For development, run `.\scripts\Start.ps1 -Development` in one terminal and `cd frontend; npm run dev` in a second terminal. Open [Vite](http://127.0.0.1:5173). The production build is required to exercise offline support.
 
 If Windows blocks local scripts, open the file to review it, then invoke it using `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Setup.ps1`. Apply the same one-process invocation to the build and startup scripts if needed. A system group policy can still take precedence.
+
+## Guided tutorials and projects
+
+Start in Learning Paths or open the JavaScript, Arduino, or Robotics tutorial from its academy. Use the topic list or the previous and next controls, run examples, then enrol to record checkpoint results. The Arduino and Robotics tutorials link directly to the matching digital input, analogue sensor, or ultrasonic lab. See [Hardware labs](docs/LABS.md) for the wiring and physical build procedure.
 
 ## Tests
 

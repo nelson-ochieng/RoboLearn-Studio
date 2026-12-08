@@ -82,3 +82,15 @@ def test_prediction_from_saved_model(client):
     client.post("/api/auth/logout")
     register(client, "different@example.org")
     assert client.post(url, json={"values":[50]}).status_code == 404
+
+
+def test_tutorials_include_ordered_labs_and_hide_answers(client):
+    expected = {
+        "javascript-tutorial": ["javascript"] * 5,
+        "arduino-tutorial": ["digital", "button", "analog", "analog"],
+        "robotics-tutorial": ["button", "analog", "distance", "drive", "button"],
+    }
+    for slug, labs in expected.items():
+        lessons = client.get(f"/api/courses/{slug}").json()["lessons"]
+        assert [item["lab"] for item in lessons] == labs
+        assert all("answer" not in item for item in lessons)
