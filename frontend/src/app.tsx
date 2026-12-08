@@ -5,6 +5,7 @@ import {api,Course,CourseDetail,download,local,Progress,Project,store,User} from
 import {Electronics} from './electronics'
 import {TryExample} from './try-example'
 import {Engineering,Maths,Training,Tutor} from './studios'
+import {RoboticsWorkshop} from './robotics-workshop'
 
 const Programming=lazy(()=>import('./editor').then(module=>({default:module.Programming})))
 const empty:Progress={courses:{},certificates:[],history:[]}
@@ -60,7 +61,7 @@ export function App() {
       <Route path="/account" element={<Account onLogin={value=>{setUser(value);navigate('/')}}/>}/>
       <Route path="/programming" element={<><Catalogue courses={courses.filter(c=>c.track==='programming')} progress={progress}/><Programming user={user}/></>}/>
       <Route path="/electronics" element={<><Electronics/><Catalogue courses={courses.filter(c=>c.track==='electronics')} progress={progress}/></>}/>
-      <Route path="/robotics" element={<><Engineering key="robot" robot/><Catalogue courses={courses.filter(c=>c.track==='robotics')} progress={progress}/></>}/>
+      <Route path="/robotics" element={<><RoboticsWorkshop/><Engineering key="robot" robot/><Catalogue courses={courses.filter(c=>c.track==='robotics')} progress={progress}/></>}/>
       <Route path="/ai" element={<><h1>AI Academy</h1><Catalogue courses={courses.filter(c=>c.track==='ai')} progress={progress}/><Tutor user={user}/></>}/>
       <Route path="/training" element={<Training user={user}/>}/>
       <Route path="/math" element={<><Maths/><Catalogue courses={courses.filter(c=>c.track==='math')} progress={progress}/></>}/>

@@ -22,7 +22,7 @@ For development, run `.\scripts\Start.ps1 -Development` in one terminal and `cd 
 
 If Windows blocks local scripts, open the file to review it, then invoke it using `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Setup.ps1`. Apply the same one-process invocation to the build and startup scripts if needed. A system group policy can still take precedence.
 
-## Guided tutorials and projects
+## Interactive robotics workshop\n\nOpen **Robotics laboratory** to launch the guided obstacle-avoiding robot car workshop. It walks through 17 motor, power, Arduino and HC-SR04 connections, validates each selected destination, provides an editable Arduino sketch, and unlocks an instructional differential-drive simulation after the wiring and sketch checks pass. Download the sketch and compile it with Arduino CLI or Arduino IDE before flashing a physical board. The browser track is a learning model, not firmware execution; use the included Webots world for physics-based controller simulation. See [Hardware labs](docs/LABS.md) for the pin map and power-safety notes.\n\n## Guided tutorials and projects
 
 Start in Learning Paths or open the JavaScript, Arduino, or Robotics tutorial from its academy. Use the topic list or the previous and next controls, run examples, then enrol to record checkpoint results. The Arduino and Robotics tutorials link directly to the matching digital input, analogue sensor, or ultrasonic lab. See [Hardware labs](docs/LABS.md) for the wiring and physical build procedure.
 
