@@ -142,7 +142,7 @@ function CoursePage({user,progress,refresh}:{user:User|null;progress:Progress;re
   const finished=cursor===course.lesson_count
   return <><h1>{course.title}</h1><p>{course.description}</p><div className="row">
     {cursor===undefined&&(user?<button className="primary" disabled={busy} onClick={()=>action(false)}>Enrol</button>:<Link to="/account" className="btn">Sign in to enrol</Link>)}
-    <button onClick={()=>{try{store('course-'+slug,course);setNotice('Lesson pack saved on this device.')}catch(error){setNotice(String(error))}}>Save for offline use</button>
+    <button onClick={()=>{try{store('course-'+slug,course);setNotice('Lesson pack saved on this device.')}catch(error){setNotice(String(error))}}}>Save for offline use</button>
     <button onClick={()=>download(course.slug+'.json',JSON.stringify(course,null,2),'application/json')}>Download lessons</button></div>
     {!!course.prerequisites.length&&<p>Prerequisites: {course.prerequisites.map(required=><Link key={required} className="mr-2" to={'/learn/'+required}>{required}</Link>)}</p>}
     {notice&&<p role="status" className="notice">{notice}</p>}
@@ -189,7 +189,7 @@ function Portfolio({user}:{user:User|null}) {
   useEffect(()=>{if(user)api<Project[]>('/projects').then(setProjects).catch(problem=>setError(String(problem)))},[user])
   return <><h1>My portfolio</h1>{!user?<Link to="/account">Sign in to view your saved projects</Link>:!projects.length&&<p>Save a code project from the Programming Academy to add it here.</p>}{error&&<p role="alert">{error}</p>}
     <div className="grid">{projects.map(project=><article className="card" key={project.id}><h2>{project.title}</h2><p>{project.language} · {Object.keys(project.files).length} files</p>
-      <div className="row"><button onClick={()=>{try{store('coding-project',project);navigate('/programming')}catch(problem){setError(String(problem))}}>Open project</button><button onClick={()=>download('project-'+project.id+'.json',JSON.stringify(project,null,2),'application/json')}>Export</button>{project.repository&&<a href={project.repository}>GitHub repository</a>}</div></article>)}</div></>
+      <div className="row"><button onClick={()=>{try{store('coding-project',project);navigate('/programming')}catch(problem){setError(String(problem))}}}>Open project</button><button onClick={()=>download('project-'+project.id+'.json',JSON.stringify(project,null,2),'application/json')}>Export</button>{project.repository&&<a href={project.repository}>GitHub repository</a>}</div></article>)}</div></>
 }
 
 function Achievements({user,progress,courses}:{user:User|null;progress:Progress;courses:Course[]}) {
@@ -218,7 +218,7 @@ function Preferences({user,onChange,theme,setTheme}:{user:User|null;onChange:(us
     catch(error) {setStatus(String(error))}
   }
   return <><h1>Settings</h1><div className="grid"><section className="card stack"><h2>Display and notes</h2><label>Theme<select value={theme} onChange={e=>setTheme(e.target.value)}><option value="dark">Dark</option><option value="light">Light</option></select></label>
-  <label>Offline notes<textarea rows={7} maxLength={40000} value={notes} onChange={e=>setNotes(e.target.value)}/></label><div className="row"><button onClick={()=>{try{store('notes',notes);setStatus('Notes saved on this device.')}catch(error){setStatus(String(error))}}>Save notes</button><button onClick={()=>download('robolearn-notes.txt',notes)}>Download</button></div></section>
+  <label>Offline notes<textarea rows={7} maxLength={40000} value={notes} onChange={e=>setNotes(e.target.value)}/></label><div className="row"><button onClick={()=>{try{store('notes',notes);setStatus('Notes saved on this device.')}catch(error){setStatus(String(error))}}}>Save notes</button><button onClick={()=>download('robolearn-notes.txt',notes)}>Download</button></div></section>
   {user&&<form className="card stack" onSubmit={change} key={user.id}><h2>Learning preferences</h2><label>Display name<input name="name" required defaultValue={user.name}/></label><label>Preferred track<select name="interest" defaultValue={user.preferences.interest??'programming'}>{['programming','electronics','robotics','ai','math','engineering'].map(track=><option key={track}>{track}</option>)}</select></label><div><button>Save profile</button></div></form>}</div>
   {status&&<p role="status">{status}</p>}</>
 }
