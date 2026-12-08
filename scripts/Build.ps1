@@ -1,4 +1,9 @@
 $ErrorActionPreference = 'Stop'
-Set-Location (Join-Path $PSScriptRoot '../frontend')
-npm run build
-exit $LASTEXITCODE
+Push-Location (Join-Path $PSScriptRoot '../frontend')
+try {
+  npm run build
+  $buildStatus = $LASTEXITCODE
+} finally {
+  Pop-Location
+}
+exit $buildStatus
