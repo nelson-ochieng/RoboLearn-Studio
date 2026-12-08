@@ -94,3 +94,35 @@ def test_tutorials_include_ordered_labs_and_hide_answers(client):
         lessons = client.get(f"/api/courses/{slug}").json()["lessons"]
         assert [item["lab"] for item in lessons] == labs
         assert all("answer" not in item for item in lessons)
+
+
+def test_robotics_curriculum_matches_outline_and_links_real_projects(client):
+    entries = client.get("/api/courses").json()
+    modules = sorted((course for course in entries if course.get("programme") == "robotics-curriculum"),
+                     key=lambda course: course["module"])
+    assert [course["module"] for course in modules] == list(range(1, 31))
+    assert sum(course["lesson_count"] - 1 for course in modules) == 172
+    assert {course["level"] for course in modules} == set(range(1, 7))
+    assert modules[1]["prerequisites"] == [modules[0]["slug"]]
+    course = client.get("/api/courses/robotics-module-11").json()
+    assert course["lessons"][0]["review"] is True
+    practical = course["lessons"][-1]
+    assert practical["guide"]["path"] == "/electronics/workbench?project=distance"
+    assert len(practical["guide"]["steps"]) == 3
+    assert "pulseIn" in practical["code"]
+    assert all("answer" not in lesson for lesson in course["lessons"])
+
+
+def test_robotics_checkpoint_unlocks_next_module(client):
+    register(client)
+    first = "/api/courses/robotics-module-01"
+    second = "/api/courses/robotics-module-02"
+    assert client.post(second + "/enrol").status_code == 409
+    assert client.post(first + "/enrol").status_code == 200
+    for index in range(5):
+        response = client.post(f"{first}/lessons/{index}/answer", json={"option": 0})
+        assert response.json()["cursor"] == index + 1
+    assert client.post(first + "/lessons/5/answer", json={"option": 1}).json()["passed"] is False
+    assert client.post(second + "/enrol").status_code == 409
+    assert client.post(first + "/lessons/5/answer", json={"option": 0}).json()["passed"] is True
+    assert client.post(second + "/enrol").status_code == 200

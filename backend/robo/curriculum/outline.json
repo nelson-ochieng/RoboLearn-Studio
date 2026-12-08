@@ -1,0 +1,384 @@
+[
+  {
+    "number": 1,
+    "title": "Introduction to robotics",
+    "focus": "What robots are, how they sense, decide and act, and where robotics is used.",
+    "topics": [
+      "What is robotics?",
+      "Types and applications of robots",
+      "Anatomy of a robot",
+      "The sense–think–act cycle",
+      "Robot categories and autonomy"
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Mechanical engineering fundamentals",
+    "focus": "Understand the physical structure and movement of robots.",
+    "topics": [
+      "Forces and motion",
+      "Torque, gears and motors",
+      "Wheels, axles and chassis",
+      "Joints and degrees of freedom",
+      "Mechanical design process"
+    ]
+  },
+  {
+    "number": 3,
+    "title": "Mathematics and physics for robotics",
+    "focus": "Apply practical mathematics to robot movement, sensors and geometry.",
+    "topics": [
+      "Measurement and units",
+      "Algebra, ratios and graphs",
+      "Geometry and trigonometry",
+      "Vectors and coordinates",
+      "Motion and energy"
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Computer science and algorithms",
+    "focus": "Understand how instructions become programs and how to plan a solution.",
+    "topics": [
+      "Computer hardware and software",
+      "Algorithms and problem solving",
+      "Flowcharts and pseudocode",
+      "Programming languages and compilers",
+      "Logic and debugging mindset"
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Electricity and electronics fundamentals",
+    "focus": "Understand electrical quantities, circuit behaviour and safe measurement.",
+    "topics": [
+      "Electrical foundations",
+      "Ohm's law and power",
+      "Circuit types",
+      "Electronic components",
+      "Measurement and safety"
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Introduction to Arduino hardware",
+    "focus": "Recognise the Arduino board, its pins, power requirements and development workflow.",
+    "topics": [
+      "What is Arduino?",
+      "Arduino Uno architecture",
+      "Board connections and power",
+      "Arduino IDE setup",
+      "Development workflow"
+    ]
+  },
+  {
+    "number": 7,
+    "title": "Arduino programming from zero",
+    "focus": "Learn Arduino C/C++ step by step, from the first sketch to reusable programs.",
+    "topics": [
+      "Structure of a sketch",
+      "Variables and data types",
+      "Operators and expressions",
+      "Digital input and output",
+      "Analogue input and PWM",
+      "Conditions",
+      "Loops",
+      "Functions",
+      "Arrays and strings",
+      "Timing",
+      "Serial communication",
+      "Advanced language foundations",
+      "Embedded-specific concepts"
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Arduino architecture and interfaces",
+    "focus": "Understand how the microcontroller interacts with electronic devices.",
+    "topics": [
+      "Microcontroller internals",
+      "ADC and PWM",
+      "Timers and interrupts",
+      "Communication interfaces",
+      "Memory and reliability"
+    ]
+  },
+  {
+    "number": 9,
+    "title": "Breadboards and circuit construction",
+    "focus": "Build reliable circuits using breadboards and jumper wires.",
+    "topics": [
+      "Breadboard anatomy",
+      "Wires and connections",
+      "Component placement",
+      "Power distribution",
+      "Circuit inspection"
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Digital and analogue electronics",
+    "focus": "Understand signal types, conversion, sampling and signal quality.",
+    "topics": [
+      "Digital signals",
+      "Analogue signals",
+      "PWM",
+      "Signal quality",
+      "Voltage dividers"
+    ]
+  },
+  {
+    "number": 11,
+    "title": "Sensor principles and sensor families",
+    "focus": "Understand what sensors measure, how they detect it and how their outputs reach a controller.",
+    "topics": [
+      "Sensor fundamentals",
+      "Sensor electrical interfaces",
+      "Ultrasonic HC-SR04",
+      "Infrared obstacle sensors",
+      "Line-following sensors",
+      "Temperature sensors",
+      "Humidity sensors",
+      "Light sensors",
+      "Motion and orientation sensors",
+      "Other sensors"
+    ]
+  },
+  {
+    "number": 12,
+    "title": "Sensor programming and data processing",
+    "focus": "Convert raw sensor signals into reliable information for robot decisions.",
+    "topics": [
+      "Reading and scaling",
+      "Thresholds and decisions",
+      "Calibration",
+      "Filtering and noise",
+      "Multi-sensor systems"
+    ]
+  },
+  {
+    "number": 13,
+    "title": "Actuators and output devices",
+    "focus": "Understand how electrical signals create physical action or visible/audible output.",
+    "topics": [
+      "Actuator fundamentals",
+      "DC motors",
+      "Servo motors",
+      "Stepper motors",
+      "Other outputs"
+    ]
+  },
+  {
+    "number": 14,
+    "title": "Motor drivers and power electronics",
+    "focus": "Control motors without overloading microcontroller pins.",
+    "topics": [
+      "Why motor drivers are required",
+      "H-bridge operation",
+      "L298N module",
+      "Alternative drivers",
+      "Power budgeting"
+    ]
+  },
+  {
+    "number": 15,
+    "title": "Communication protocols",
+    "focus": "Connect displays, sensors, controllers and wireless devices.",
+    "topics": [
+      "UART",
+      "I2C",
+      "SPI",
+      "Wireless fundamentals",
+      "Network messaging"
+    ]
+  },
+  {
+    "number": 16,
+    "title": "Advanced electronic interfacing",
+    "focus": "Design more reliable circuits and protect components.",
+    "topics": [
+      "Pull-up and pull-down resistors",
+      "Transistor and MOSFET switching",
+      "Relays and isolation",
+      "Logic-level conversion",
+      "Power regulation and protection",
+      "Circuit documentation"
+    ]
+  },
+  {
+    "number": 17,
+    "title": "Build a first mobile robot",
+    "focus": "Assemble a two-wheel differential-drive robot and understand its subsystems.",
+    "topics": [
+      "Robot chassis and mechanics",
+      "Motors and driver assembly",
+      "Arduino and power assembly",
+      "Wiring inspection",
+      "First power-up"
+    ]
+  },
+  {
+    "number": 18,
+    "title": "Programming robot movement",
+    "focus": "Write reusable code for direction, speed and differential-drive motion.",
+    "topics": [
+      "Motor direction",
+      "Speed control",
+      "Movement functions",
+      "Differential drive",
+      "Calibration and testing"
+    ]
+  },
+  {
+    "number": 19,
+    "title": "Obstacle-avoiding robots",
+    "focus": "Use distance sensing and decision logic to navigate around obstacles.",
+    "topics": [
+      "Obstacle detection",
+      "Decision logic",
+      "Navigation strategies",
+      "Integration and debugging",
+      "Test design"
+    ]
+  },
+  {
+    "number": 20,
+    "title": "Line-following robots",
+    "focus": "Use reflectance sensors and feedback to follow a marked path.",
+    "topics": [
+      "Reflectance and calibration",
+      "Sensor arrangements",
+      "Rule-based control",
+      "Proportional and PID control",
+      "Performance evaluation"
+    ]
+  },
+  {
+    "number": 21,
+    "title": "Robotic arms and manipulators",
+    "focus": "Understand articulated mechanisms and control a simple gripper.",
+    "topics": [
+      "Arm anatomy",
+      "Servo-based control",
+      "Coordinate systems",
+      "Kinematics",
+      "Grippers and manipulation"
+    ]
+  },
+  {
+    "number": 22,
+    "title": "Advanced C/C++ for embedded systems",
+    "focus": "Write modular, maintainable and resource-aware embedded software.",
+    "topics": [
+      "Functions and modular design",
+      "Pointers and references",
+      "Structures, enums and classes",
+      "Libraries and project organisation",
+      "Memory and performance",
+      "Interrupt-driven design"
+    ]
+  },
+  {
+    "number": 23,
+    "title": "Control systems and PID",
+    "focus": "Use feedback to make a robot maintain speed, position or path.",
+    "topics": [
+      "Open-loop and closed-loop systems",
+      "Error and proportional control",
+      "Integral and derivative action",
+      "PID tuning",
+      "Real-world control"
+    ]
+  },
+  {
+    "number": 24,
+    "title": "Wireless robotics and IoT",
+    "focus": "Connect embedded devices and control or monitor robots remotely.",
+    "topics": [
+      "ESP32 architecture",
+      "Bluetooth and BLE",
+      "Wi-Fi networking",
+      "MQTT and telemetry",
+      "Security and reliability"
+    ]
+  },
+  {
+    "number": 25,
+    "title": "Localisation, mapping and navigation",
+    "focus": "Estimate robot position and plan movement through an environment.",
+    "topics": [
+      "Position and coordinate frames",
+      "Encoders and odometry",
+      "IMU sensors",
+      "Sensor fusion",
+      "GPS and navigation",
+      "SLAM introduction"
+    ]
+  },
+  {
+    "number": 26,
+    "title": "Computer vision and AI robotics",
+    "focus": "Give robots the ability to interpret camera images and use trained models.",
+    "topics": [
+      "AI and machine learning foundations",
+      "Digital image fundamentals",
+      "OpenCV basics",
+      "Detection and classification",
+      "Model use and training",
+      "Robot vision integration",
+      "Responsible AI"
+    ]
+  },
+  {
+    "number": 27,
+    "title": "ROS and ROS 2",
+    "focus": "Understand the Robot Operating System ecosystem and modular robot software.",
+    "topics": [
+      "ROS concepts",
+      "Topics and messages",
+      "Services and actions",
+      "Parameters and launch files",
+      "TF and robot descriptions",
+      "Visualisation and simulation"
+    ]
+  },
+  {
+    "number": 28,
+    "title": "Robotics simulation and digital twins",
+    "focus": "Test robots in virtual environments before deploying to physical hardware.",
+    "topics": [
+      "Simulation fundamentals",
+      "Robot physics",
+      "Sensors and actuators in simulation",
+      "Webots and other tools",
+      "Firmware and simulation integration",
+      "Sim-to-real"
+    ]
+  },
+  {
+    "number": 29,
+    "title": "Professional engineering and product",
+    "focus": "Apply engineering processes to design, build, validate and maintain a product.",
+    "topics": [
+      "Requirements and system architecture",
+      "Design documentation",
+      "CAD and PCB fundamentals",
+      "Power and thermal engineering",
+      "Testing and reliability",
+      "Software engineering workflow",
+      "Productisation"
+    ]
+  },
+  {
+    "number": 30,
+    "title": "Professional capstone projects",
+    "focus": "Demonstrate independent end-to-end robotics engineering.",
+    "topics": [
+      "Project selection and proposal",
+      "Design and implementation",
+      "Integration and debugging",
+      "Verification and demonstration",
+      "Final technical presentation"
+    ]
+  }
+]

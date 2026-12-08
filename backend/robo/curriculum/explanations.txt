@@ -1,0 +1,201 @@
+A robot is a programmable machine that senses or acts on the physical world. A timer-controlled fan automates one task. A mobile robot can also use feedback to change its motion.
+An industrial arm moves parts along a repeatable path. A mobile robot moves its whole body through a space. Compare a greenhouse monitoring rover with an arm that sorts produce at one fixed station.
+The controller runs the program, a sensor gives it input, and an actuator produces a physical effect. The chassis holds everything together. A battery provides energy while wires carry power and signals.
+A distance sensor produces a measurement. The controller compares it with a limit. The motor driver then changes the wheel commands. Reading the sensor again provides feedback for the next decision.
+In teleoperation a human issues movement commands. An autonomous robot makes some movement decisions itself using sensor data. A robot can be autonomous within a fixed set of rules without learning.
+
+A force can change motion. On a level surface a wheel needs enough traction to overcome resistance. For the same net force, a heavier chassis accelerates more slowly because acceleration equals force divided by mass.
+Torque is the turning effect of a force. With ideal 3:1 reduction, the output shaft turns one time for every three motor turns and receives about three times the input torque, before losses.
+A wheel covers one circumference per turn if it rolls without slipping. A low, centred battery improves stability. A caster supports the chassis while allowing the driven wheels to steer.
+A joint allows one or more motions. A door hinge has one rotational degree of freedom. Two independently driven hinges in a robot arm give two adjustable angles.
+Write a measurable requirement first, such as fitting through a 30 cm gap. Sketch the chassis, add dimensions, build a simple model, test clearance, and revise the drawing from the test.
+
+Every measurement needs a unit. Write 80 mm or 0.08 m so your calculation makes sense. Repeated readings close to each other show precision. Comparing them to a known reference helps check accuracy.
+A ratio compares two quantities. If distance is speed multiplied by time, speed is distance divided by time. Plot time horizontally and distance vertically. A steeper line means more distance covered per second.
+A circle has circumference pi times its diameter. A wheel with a diameter of 6 cm travels about 18.85 cm per turn without slip. For a 10 cm arm at 30 degrees to the horizontal, the horizontal reach is 10 times cos(30 degrees).
+A vector has a magnitude and direction. A move of 3 m east and 4 m north ends 5 m from the start. Mark positive x, positive y and the heading convention before plotting a path.
+Distance is total travel and displacement describes the change in position. A robot can drive one metre forward and one metre back, travel two metres, and finish with zero displacement.
+
+A microcontroller contains a processor, memory and input/output pins. Its firmware reads inputs and sets outputs. A computer running an editor is useful for writing and uploading that firmware.
+An algorithm is a list of steps that solves a problem. Break robot stopping into measurement, validation, comparison and action. Decide what should happen when the sensor gives no reading.
+Use a decision with two labelled branches in a flowchart. In pseudocode write each condition and action in plain language. Trace the branches with a near object and a far object before implementing.
+A compiler translates source into instructions the device can run. A missing brace can stop compilation. A wrong sensor pin can produce a successfully compiled program that behaves incorrectly on the device.
+Predict what the program should do, then trace changes one line at a time. When a test fails, change one variable or connection, run the same test again, and write down the difference.
+
+Voltage is electrical potential difference, current is charge flow, and resistance opposes current. A circuit needs a complete path for sustained current. A battery supplies DC with fixed polarity.
+Use V = I × R with amps and ohms. An ideal 5 V output, a red LED dropping about 2 V and a 220 ohm resistor give about 3/220 A, or 13.6 mA. Check the actual LED and pin ratings before choosing a resistor.
+Series components share one current path. Parallel branches share the same supply voltage. An open breaks a path. A short provides an unwanted low-resistance path.
+An LED has polarity and needs current limiting. A resistor can be used either way around. A capacitor stores charge. A transistor or MOSFET lets one signal control switching in another part of a circuit.
+Check continuity and resistance with power removed. Measure voltage across two points with the meter set to voltage. Ask an instructor to inspect the wiring before powering a new physical circuit.
+
+Arduino combines programmable boards with a software toolchain. The controller runs a sketch independently after successful upload. A GPIO pin can read a switch or send a command to a circuit.
+The classic Uno uses an ATmega328P. Flash stores the program, SRAM holds working values, and EEPROM can retain small settings across power cycles. Use the labelled pin map to tell power pins from signals.
+The USB connection can supply the board during basic exercises. GND is the voltage reference. Use a rated driver and appropriate supply for motors, with a shared reference where the interface requires it.
+In Arduino IDE select the exact board and the port that appears when you plug in the board. Open Blink and choose Verify first. Upload after compilation succeeds, then observe the onboard LED.
+Edit one value, verify, upload, and observe the result. A build error points to source or tools. If the upload succeeds and behaviour is wrong, check code assumptions, pin labels and wiring.
+
+setup runs once on reset. loop repeats. Braces group instructions, and a semicolon ends many C++ statements. Trace where pinMode belongs and where the repeated output changes belong.
+Use bool for two-state logic, byte for small nonnegative counts, and a wider type for time values. A const pin name makes a wiring assignment clear. A variable declared inside a function is local to it.
+In C++, = assigns a value and == tests equality. Use && to require two conditions and parentheses to state grouping. Predict whether a sensor value of 20 satisfies distance < 20.
+pinMode chooses the direction. digitalWrite sets an output and digitalRead reads an input. With INPUT_PULLUP and a button to ground, an open button reads HIGH and a pressed button reads LOW.
+analogRead reports an ADC count. On the classic Uno default setup the range is 0 to 1023. analogWrite on a PWM pin varies the fraction of time the output is HIGH.
+An if block runs when its expression is true. Add else for the other case. Test just below, exactly at and just above a threshold to see how the boundary is handled.
+Use for when you can express a count, while when a condition controls repetition, and do-while when the body must run once before testing. Make sure a loop can eventually finish.
+A function names a reusable action. A parameter is an input, and a return value is an output. Wrap a left/right motor command in a function so later code can express intent.
+Array locations start at zero. For a three-value reading array, valid indexes are 0, 1 and 2. Text buffers require space for their terminating zero when they are used as C strings.
+delay blocks the current program flow. millis lets you ask whether enough time has elapsed while still reading inputs. Use elapsed-time subtraction with unsigned values.
+Serial.begin sets the baud rate. print keeps output on the same line, and println ends it. Log one labelled sensor value at a time and match the physical Serial Monitor baud rate.
+Use an enum for named states such as STOPPED and MOVING. A struct groups related data. Start with simple functions, then extract headers and source files once boundaries are clear.
+Timers count clock events and can drive PWM. Interrupts respond to events outside the usual loop. Keep handlers short and use the main loop to process events and print output.
+
+Registers are small hardware control and status values. Arduino core functions set the relevant bits on your behalf. On a small board, flash and RAM limits affect which data structures fit.
+An ADC samples voltage against a reference. PWM repeatedly switches the output and varies the HIGH fraction. A 25 percent duty waveform is high for one quarter of each period.
+A hardware timer tracks elapsed clock ticks without the loop manually counting every tick. A button may bounce several times during one press. A debounce interval prevents those edges from becoming several counts.
+UART typically uses TX and RX. I2C uses a shared addressable SDA/SCL bus. SPI uses a clock, data lines and chip selection. Choose based on the actual peripheral interface.
+Large local buffers and deeply nested calls use stack space. Persistent settings can live in EEPROM only when needed. Repeated resets warrant checking both software memory use and the power supply.
+
+Five holes in a terminal strip commonly share a conductor. The centre gap separates the two sides. Power rails may be split, so use continuity mode to confirm the board you are using.
+Choose jumpers that fit both ends securely. Use a consistent colour for supply and ground. Labels and continuity are the evidence of where a wire goes.
+Putting both LED legs in the same conductive strip bypasses the component. Put each lead in a separate strip and connect the current-limiting resistor in series.
+Connect each device to its specified supply. Share the reference ground for shared signals. Compare the transmitter voltage with the receiver limits before connecting.
+With power off, check continuity along intended wires and between power and ground to catch accidental shorts. Start tracing at the supply, then inspect the return and signal paths.
+
+Digital logic interprets a voltage as LOW or HIGH using device-specific thresholds. An active-low input treats LOW as the active state. Check the module label and test both states.
+Analogue signals vary over a range. Convert ADC counts to estimated voltage using the reference and resolution. Convert voltage to a useful unit using the sensor transfer relationship.
+Duty cycle is HIGH time divided by total period. Increasing duty can increase LED brightness or motor command under suitable conditions. Frequency is how often the waveform repeats.
+Noise makes readings vary even when the input is steady. Record multiple readings before deciding whether a change is genuine. An average smooths readings but can delay the response.
+A voltage divider places two resistances in series and reads their midpoint. Its unloaded output is input voltage times the lower resistance divided by the sum of both. A potentiometer moves the tap.
+
+A sensor turns a physical quantity into a signal. Range tells you where it works, resolution describes the smallest reported step, and accuracy describes closeness to the true value.
+Identify the supply, reference ground and signal interface before wiring. A sensor can provide a voltage, a digital state, a timed pulse, or a message over a bus.
+TRIG starts an ultrasonic measurement. ECHO stays HIGH for the time of flight. Convert the round-trip time to distance and divide by two. At room temperature, 1166 microseconds represents about 20 cm.
+An infrared obstacle module uses emitted light and a receiver. A dark or angled target may reflect less light. Test both the active polarity and the useful detection range before relying on it.
+Reflectance sensors distinguish a line from its background. Mount them at consistent heights and record each channel on both surfaces. Uneven lighting may change the result.
+The workbench TMP36 produces an analogue voltage. A DHT module reports temperature and humidity using its own digital protocol. Read its model-specific documentation before choosing software.
+Relative humidity compares water vapour present with the amount the air could hold at that temperature. A digital temperature/humidity sensor generally has a minimum time between readings.
+An LDR typically changes resistance with light. In a divider its voltage changes with brightness. Whether the reading rises or falls depends on which side of the divider contains the LDR.
+A PIR responds to changes in infrared radiation across its view. An IMU measures motion quantities such as acceleration and rotation. Pick the sensor based on the quantity your program needs.
+An encoder counts motion events, and a proximity sensor reports a nearby target. Start by writing the required range, update rate and tolerance, then compare those needs to the device's specification.
+
+Write raw counts first so you can inspect them. Convert counts into volts and then into the desired units. Include both raw and converted values while testing.
+A threshold translates a range of inputs into a decision. Use two boundaries for hysteresis, for example turn on at one value and turn off only after it falls past a lower value.
+Calibration compares a sensor with known conditions. Record the reference and observed value at several points. Decide whether a simple offset is enough or whether the slope also differs.
+An average reduces random variation. A median discards the influence of an extreme sample in a small window. Filter only after checking wiring and consider how long the robot can safely wait.
+When two sensors disagree, decide which one should control the immediate action. In a driving robot an invalid obstacle measurement should take priority over a command to accelerate.
+
+An actuator changes the physical world. Motors rotate, servos move to a commanded position and buzzers produce sound. Compare a position command with a speed command.
+Reversing the voltage across a brushed DC motor reverses its direction. Control that voltage through a driver rated for the motor and supply. A PWM command is not a measurement of actual wheel speed.
+A hobby servo interprets repeated pulse widths as target positions. Start near the centre and test the mechanism's safe range before sweeping. A command angle can differ from measured motion.
+A stepper advances through an electrical sequence. A matching driver controls coil current. It can miss steps under load, so counting steps alone may not guarantee position.
+An LED gives simple visible feedback. A buzzer can signal an event and a display can show a specific value. Pick an output the user can interpret in the intended environment.
+
+A motor can demand much more current than a signal pin can supply. A driver takes low-current commands and switches power from a suitable motor supply.
+An H-bridge changes which side of the motor receives power and which returns to ground. Driver-specific input combinations can give forward, reverse, brake or coast.
+On the workbench L298N channel, IN1 and IN2 set direction; ENA sets the PWM command. VS and logic 5 V have separate roles. Check physical module power links and current ratings before use.
+Select a driver using supply voltage, the motor's stall current and the thermal limits. Compare voltage drop and supported control modes as well as cost.
+Use the current demand of every load, including peak demand when motors start. Give the supply headroom and check whether the controller resets when an actuator starts.
+
+UART connects one transmitter to the other receiver with a shared reference. Match the configured baud rate. Use a short, readable line of text to test the link.
+I2C devices share SDA and SCL and use addresses to distinguish them. Check pull-ups, voltage and address conflicts before blaming the firmware.
+SPI commonly uses a clock, controller-to-device data, device-to-controller data and a device-select signal. Each device uses the required clock mode and baud limit.
+Bluetooth and Wi-Fi have different ranges, roles and power costs. Test what the robot does when the controller disconnects, because wireless commands can stop arriving unexpectedly.
+A telemetry message should state what was measured, its units and when it was recorded. Motor commands need expiry so a stale command does not keep the robot moving.
+
+A floating input can change when nothing is connected. A pull-up gives the open input a default HIGH. A pull-down gives it a default LOW. Verify the input's idle and active states.
+A transistor can let a controller switch a larger load. A suitable gate or base circuit and protection for inductive loads depend on the chosen part. In this module use only supervised low-voltage loads.
+A relay uses a small control circuit to switch another circuit through mechanical contacts. Isolation depends on the complete module and wiring. Keep the practical within the low-voltage trainer.
+Level shifting adapts a signal to the receiving device's range. A 5 V output can exceed a 3.3 V input limit. Choose an interface rated for the required direction and data rate.
+A regulator supplies a stable voltage within its operating limits. Protection can reduce damage from mistakes such as reverse polarity or excess current. Inspect those protections before power-up.
+A schematic shows connections, a pin table shows exact terminals, and a bill of materials identifies components and ratings. Code pin names should agree with the other two records.
+
+A mobile chassis needs stable wheel contact and space for the controller, driver and power supply. Place weight low and secure loose cables away from wheels.
+Mount wheels securely and check they spin freely. Match driver outputs to the left and right motor. Start with a brief test of each side so swapped labels are easy to find.
+Separate the controller supply plan from the motor supply plan. Use the proper shared reference for control signals. Secure the supply so it cannot slide into moving parts.
+With power off, compare every wire with the pin map. Check polarity, shorts, driver power and the position of the stop switch before enabling motion.
+Lift or safely restrain the chassis for the first supervised test. Enable one motor at a low command, note its direction, and stop immediately if the supply or driver behaves unexpectedly.
+
+Motor direction depends on both wiring and driver input states. Record which command makes each wheel roll forward before assuming the same wire colours imply the same direction.
+PWM sets a drive command. A motor can stall at a low duty setting and run at different speeds with the same duty under different loads. Measure distance or encoder ticks to check actual speed.
+Write functions such as forward, turnLeft and stop that share one motor-control helper. Use meaningful left/right names and keep the stop action available.
+Equal wheel speeds move a differential-drive robot straight under ideal conditions. Different speeds cause a turn. Opposite speeds allow it to rotate about its centre.
+Run several trials on the same surface with the same command. Measure forward distance and drift. Adjust one side at a time and rerun the same trial.
+
+Mount a range sensor so it can see ahead without looking into the chassis. A short echo indicates a near target. A timeout should be treated as unknown distance.
+Separate states such as FORWARD, STEER and STOP. Use a minimum distance and a policy for invalid data. Tests should include the exact threshold and a disconnected ECHO line.
+A simple avoidance strategy slows or stops, selects an available direction and checks again. An open space does not prove that a chosen route reaches the goal.
+Test distance readings with motors disabled first. Then test motor commands independently. Combine the subsystems after each behaves as expected.
+Build a test table for clear space, a near object, a threshold boundary and no echo. Record the actual command of each motor for every case.
+
+Reflectance is how much light returns from a surface. Determine the active reading for both tape and background at the sensor's operating height.
+Two sensors indicate which side sees the track. A wider array gives more detail about position. Decide how a junction and a lost line should appear in the readings.
+Write a truth table before coding. Give each left/right sensor combination a motor command and a clear recovery or stop behaviour.
+Treat the difference between target and measured line position as an error. A proportional controller makes larger corrections for larger errors. Test that simple controller before adding accumulated or rate effects.
+Compare total time, missed turns and track departures at different speeds. Repeat each run and keep the course and lighting consistent.
+
+A robotic arm has links connected by joints. The end effector is the tool at the tip. Mark which joint changes which part of the motion.
+Move one servo at a time and label its safe range. Keep hands clear of moving joints and test without a load. Reserve enough travel to avoid forcing the linkage against a stop.
+The base frame stays with the robot base and the tool frame moves with the gripper. Write down origin, axes and units before sharing a target coordinate.
+Forward kinematics predicts the tool position from joint angles. Inverse kinematics chooses angles for a target. A target outside the arm's reach has no physical solution.
+A gripper needs a reliable approach and release sequence. Use a light practice object, record where it slips or jams, and adjust approach and grip separately.
+
+Separate sensing, decision and motor output into functions with explicit inputs. That lets you test an algorithm with recorded sensor values before connecting real motors.
+A pointer stores an address and may be null. A reference gives another name to an existing object. Never store the address of a local variable after its function finishes.
+Use a struct to group readings, an enum to name control states, and a class when you need to keep data and its operations together. Keep the public interface small.
+Place declarations in a header and implementation in a source file. Record library versions. A sample sketch should demonstrate one intended use of your module.
+Measure execution time and memory before optimising. Avoid large buffers on a small controller. Move repetitive logging out of tight timing loops.
+A short interrupt handler can record an event or counter. Process it later in the main loop. Use a safe method to share data between both contexts.
+
+An open-loop command assumes a response. Closed-loop control measures the response and applies a correction. A wheel encoder lets a speed controller respond when the load changes.
+Error is target minus measurement. A proportional command multiplies that error by a gain. Larger gain reacts more strongly and can cause oscillation.
+Integral action accumulates error to correct drift, and derivative action responds to how quickly error changes. Clamp accumulated error and be aware that noise can dominate the derivative.
+Begin with proportional control and record a response. Adjust one gain at a time. Record overshoot and settling time so the improvement can be checked.
+A real actuator saturates, a sensor can fail, and the controller samples at finite intervals. Choose limits and define a safe fallback before increasing motor power.
+
+ESP32 boards combine a microcontroller with wireless interfaces. Different board revisions expose different pins and constraints. Check the board-specific guide and the logic voltage before moving an Arduino circuit.
+BLE commonly exposes data as services and characteristics, while Bluetooth serial modules may use a different profile. Confirm that both devices support the same mode.
+Wi-Fi connects the robot to a local network. Design how joining, reconnection and missing commands should work. Test without moving the robot first.
+MQTT publishes messages to topics on a broker. Use separate telemetry and command topics and include units and message age. A retained motor command needs explicit safe handling.
+Protect credentials and use authentication on the local broker. Limit who can send movement commands. Test that the robot stops when connectivity is lost.
+
+Label the world frame and the robot frame. A point given as one metre forward is robot-relative and can correspond to different global coordinates depending on heading.
+An encoder counts rotations or partial rotations. Multiply turns by wheel circumference to estimate distance. Wheel slip makes that estimate drift.
+An accelerometer responds to acceleration and gravity. A gyroscope measures angular rate. Integrating angular rate estimates rotation, and bias makes the estimate drift.
+Sensor fusion combines measurements with different strengths. For instance, use a fast heading estimate for short changes and a slower independent reference to limit drift.
+GPS estimates position in a global frame and normally works better under open sky. Convert positions to local distances before comparing them with wheel odometry. Expect indoor and near-building errors.
+SLAM estimates a robot pose while building or updating a map. Recognising a previously visited place can reduce accumulated drift. Maps and poses have uncertainty.
+
+Machine learning fits a pattern from examples. Training data helps fit parameters and held-out data tests how well the model generalises.
+A digital image is a grid of pixels. Resolution tells how many pixels are used. Lighting, blur and camera orientation can alter the apparent object even when the object stays the same.
+OpenCV can load an image, convert colour spaces, threshold pixels and measure contours. Test each stage on a saved image so you can inspect what changed.
+Classification gives a label to an image or cropped region. Detection reports where objects are found, often with boxes and confidence scores.
+Keep training, validation and test images separate. Include examples of the actual robot environment. Compare errors across lighting, distance and target appearance.
+Use the camera result as an input to a controller. Define what to do when detections disappear, disagree, or arrive too slowly. Begin with recording decisions and motors disabled.
+Use images you have permission to collect. Evaluate differences across operating conditions and record limitations. Require a safe fallback when the model is uncertain.
+
+ROS 2 is middleware that lets separate programs called nodes communicate. Give sensing, decision-making and visualisation their own clear interfaces.
+A topic carries a stream of typed messages. A publisher writes to it and subscribers receive it. Record the topic name, type, units and expected update rate.
+A service fits a short request and response. An action fits a longer goal with feedback and cancellation. Choose based on how the caller tracks completion.
+Parameters configure a node without editing its code. A launch file starts nodes and passes configuration. Keep a repeatable launch setup with the project.
+TF tracks transforms between named coordinate frames. A robot description describes links and joints. Use frame IDs consistently so sensor data appears in the correct place.
+A visualisation tool displays messages and frames. A simulator advances a model of the robot and world. Test the same control logic in simulation and then on a controlled bench.
+
+A simulation replaces selected parts of a real experiment with a model. Identify whether it simulates firmware, electrical behaviour, mechanics or only an illustration.
+Mass, inertia and friction influence physical movement. Change one model property and compare distance, stopping time or turn angle. Document the parameters and units.
+A simulated sensor needs a range, update rate and model of missing readings. A simulated motor needs command limits. Record which effects the model includes and which conditions you will test physically.
+In Webots a world describes the robot and surroundings, while a controller reads simulated inputs and sends commands. Verify that the controller and world version match before comparing experiments.
+Firmware execution can test actual pin decisions using simulated inputs. A physics engine tests movement under its model. Connect the two only where a supported interface defines the data exchanged.
+Use the same test case in simulation and on a supervised physical device. Compare timing, distances and failed cases, then adjust model assumptions using measurements.
+
+A requirement states what must be measurable. A block diagram names subsystems and their interfaces. Link each requirement to a planned test.
+Record pin assignments, parts, wiring and build steps. Another learner should be able to reproduce the setup from the documentation and identify the exact software version.
+CAD models dimensions and mechanical fit. A PCB layout turns a schematic into connections on a board. Check clearances, connector orientation and design rules before fabrication.
+Power budgets should include peaks and normal operating demand. Heat needs a path out of the enclosure. Stay within ratings and validate behaviour during supervised load tests.
+Define expected results before testing. Test components individually, then integration, then realistic failure cases. Track defects and rerun the relevant tests after corrections.
+Use focused Git commits and record how to reproduce a build. Include setup instructions and meaningful tests so someone else can review and repeat your results.
+Productisation considers users, cost, repair, enclosure and operating conditions. Record what changed from the prototype and what tests support the new assumptions.
+
+Choose a problem with a real user and a measurable outcome. Set a limited first scope, define test conditions and agree on how failure should be handled.
+Draw the architecture and pin map first. Build one working subsystem at a time and keep a version that you can demonstrate at every milestone.
+Integrate one interface at a time and log both sides of the exchange. If a fault appears, disconnect the latest addition and isolate the smallest reproducible case.
+Use a test matrix with normal, edge and failure conditions. Report the measured values, known limitations and which evidence comes from simulation or physical tests.
+Show the problem, architecture, demonstration and test evidence. State what you learned from a failure and what you would verify before the next version.

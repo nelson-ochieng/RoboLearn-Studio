@@ -5,6 +5,7 @@ import {api,Course,CourseDetail,download,local,Progress,Project,store,User} from
 import {Electronics} from './electronics'
 import {Workbench} from './workbench/bench'
 import {TryExample} from './try-example'
+import {isRoboticsModule,ModulePractical,RoboticsProgramme} from './robotics-programme'
 import {Engineering,Maths,Training,Tutor} from './studios'
 
 const Programming=lazy(()=>import('./editor').then(module=>({default:module.Programming})))
@@ -62,7 +63,7 @@ export function App() {
       <Route path="/programming" element={<><Catalogue courses={courses.filter(c=>c.track==='programming')} progress={progress}/><Programming user={user}/></>}/>
       <Route path="/electronics/workbench" element={<Workbench/>}/>
       <Route path="/electronics" element={<><Link className="btn primary mb-4" to="/electronics/workbench">Open breadboard workbench</Link><Electronics/><Catalogue courses={courses.filter(c=>c.track==='electronics')} progress={progress}/></>}/>
-      <Route path="/robotics" element={<><Engineering key="robot" robot/><Catalogue courses={courses.filter(c=>c.track==='robotics')} progress={progress}/></>}/>
+      <Route path="/robotics" element={<><RoboticsProgramme courses={courses} progress={progress}/><div id="drive-lab"><Engineering key="robot" robot/></div><Catalogue courses={courses.filter(c=>c.track==='robotics'&&!isRoboticsModule(c))} progress={progress}/></>}/>
       <Route path="/ai" element={<><h1>AI Academy</h1><Catalogue courses={courses.filter(c=>c.track==='ai')} progress={progress}/><Tutor user={user}/></>}/>
       <Route path="/training" element={<Training user={user}/>}/>
       <Route path="/math" element={<><Maths/><Catalogue courses={courses.filter(c=>c.track==='math')} progress={progress}/></>}/>
@@ -79,7 +80,7 @@ export function App() {
 
 function Catalogue({courses,progress}:{courses:Course[];progress:Progress}) {
   return courses.length?<div className="grid">{courses.map(course=><article className="card" key={course.slug}>
-    <span className="tag">{levels[course.level-1]} · {course.lesson_count} lessons</span><h3>{course.title}</h3><p>{course.description}</p>
+    <span className="tag">{course.level_title??levels[course.level-1]} · {course.lesson_count} lessons</span><h3>{course.title}</h3><p>{course.description}</p>
     {course.slug in progress.courses && <p className="muted">{progress.courses[course.slug]} of {course.lesson_count} complete</p>}
     <Link className="btn" to={'/learn/'+course.slug}>{course.slug in progress.courses?'Open course':'View course'}</Link>
   </article>)}</div>:<p className="muted">No courses are available in this view.</p>
@@ -131,8 +132,8 @@ function CoursePage({user,progress,refresh}:{user:User|null;progress:Progress;re
     setBusy(true);setNotice('')
     try {
       if (grade) {
-        const result=await api<{passed:boolean}>(`/courses/${slug}/lessons/${index}/answer`,'POST',{option:selected})
-        setNotice(result.passed?'Correct. Progress saved.':'Try again after reviewing the lesson.')
+        const result=await api<{passed:boolean}>(`/courses/${slug}/lessons/${index}/answer`,'POST',{option:lesson?.review?0:selected})
+        setNotice(result.passed?(lesson?.review?'Topic marked as studied.':'Correct. Progress saved.'):'Try again after reviewing the lesson.')
         if(result.passed){setSelected(null);setTopic(null)}
       } else await api('/courses/'+slug+'/enrol','POST')
       await refresh()
@@ -141,7 +142,7 @@ function CoursePage({user,progress,refresh}:{user:User|null;progress:Progress;re
   }
   if(!course||!lesson)return <p role="status">{notice||'Loading course…'}</p>
   const finished=cursor===course.lesson_count
-  return <><h1>{course.title}</h1><p>{course.description}</p><div className="row">
+  return <><h1>{course.title}</h1>{course.programme&&<p><Link to="/robotics">Robotics curriculum</Link> · Level {course.level} · {course.level_title}</p>}<p>{course.description}</p><div className="row">
     {cursor===undefined&&(user?<button className="primary" disabled={busy} onClick={()=>action(false)}>Enrol</button>:<Link to="/account" className="btn">Sign in to enrol</Link>)}
     <button onClick={()=>{try{store('course-'+slug,course);setNotice('Lesson pack saved on this device.')}catch(error){setNotice(String(error))}}}>Save for offline use</button>
     <button onClick={()=>download(course.slug+'.json',JSON.stringify(course,null,2),'application/json')}>Download lessons</button></div>
@@ -149,7 +150,7 @@ function CoursePage({user,progress,refresh}:{user:User|null;progress:Progress;re
     {notice&&<p role="status" className="notice">{notice}</p>}
     <div className="tutorial-layout">
       <aside className="card tutorial-topics"><h2>Course topics</h2><nav aria-label="Course topics">
-        {course.lessons.map((item,i)=><button type="button" key={i} aria-current={i===index?'step':undefined} onClick={()=>openTopic(i)}><span>{i+1}. {item.title}</span>{cursor!==undefined&&i<cursor&&<span aria-label="Passed">✓</span>}</button>)}
+        {course.lessons.map((item,i)=><button type="button" key={i} aria-current={i===index?'step':undefined} onClick={()=>openTopic(i)}><span>{course.programme?item.title:`${i+1}. ${item.title}`}</span>{cursor!==undefined&&i<cursor&&<span aria-label="Passed">✓</span>}</button>)}
       </nav></aside>
       <div className="stack"><article className="card">
         <div className="row tutorial-pager">
@@ -158,18 +159,18 @@ function CoursePage({user,progress,refresh}:{user:User|null;progress:Progress;re
           <button disabled={index+1===course.lesson_count||busy} onClick={()=>openTopic(index+1)}>Next lesson</button>
         </div>
         <h2>{lesson.title}</h2><p>{lesson.body}</p>
-        {lesson.code&&lesson.lab==='javascript'?<TryExample key={course.slug+index} code={lesson.code}/>:lesson.code&&<><h3>Example</h3><pre>{lesson.code}</pre></>}
-        <section className="mt-4"><h3>Practical exercise</h3><p>{lesson.practical}</p>
+        {!lesson.guide&&lesson.code&&lesson.lab==='javascript'?<TryExample key={course.slug+index} code={lesson.code}/>:!lesson.guide&&lesson.code&&<><h3>Example</h3><pre>{lesson.code}</pre></>}
+        {lesson.guide?<ModulePractical guide={lesson.guide} code={lesson.code}/>:<section className="mt-4"><h3>{lesson.review?'Check your understanding':'Practical exercise'}</h3><p>{lesson.practical}</p>
           {lesson.lab&&labLinks[lesson.lab]&&<div className="row"><Link className="btn primary" to={labLinks[lesson.lab]}>Open practical lab</Link>
             {['digital','button','analog','distance'].includes(lesson.lab)&&<Link className="btn" to={'/electronics/workbench?project='+(lesson.lab==='digital'?'basic':lesson.lab)}>Build on the breadboard</Link>}</div>}
-        </section>
-        <section className="mt-4"><h3>Knowledge check</h3>
-          {cursor===undefined&&<p>Enrol to submit answers and track your progress.</p>}
+        </section>}
+        <section className="mt-4"><h3>{lesson.review?'Study progress':'Knowledge check'}</h3>
+          {cursor===undefined&&<p>Enrol to track your progress through this module.</p>}
           {cursor!==undefined&&index>cursor&&<p>Complete the earlier checkpoints to unlock grading for this topic.</p>}
-          {cursor!==undefined&&index<cursor&&<p>Checkpoint passed.</p>}
-          {cursor!==undefined&&index===cursor&&<fieldset className="choices"><legend>{lesson.prompt}</legend>{lesson.choices.map((choice,id)=><label key={id}><input type="radio" name="choice" checked={selected===id} onChange={()=>setSelected(id)}/>{choice}</label>)}<button className="primary" disabled={busy||selected===null} onClick={()=>action(true)}>Check answer</button></fieldset>}
+          {cursor!==undefined&&index<cursor&&<p>{lesson.review?'Topic studied.':'Checkpoint passed.'}</p>}
+          {cursor!==undefined&&index===cursor&&(lesson.review?<button className="primary" disabled={busy} onClick={()=>action(true)}>Mark this topic as studied</button>:<fieldset className="choices"><legend>{lesson.prompt}</legend>{lesson.choices.map((choice,id)=><label key={id}><input type="radio" name="choice" checked={selected===id} onChange={()=>setSelected(id)}/>{choice}</label>)}<button className="primary" disabled={busy||selected===null} onClick={()=>action(true)}>Check answer</button></fieldset>)}
         </section>
-        {finished&&<Link to="/achievements">Download course certificate</Link>}
+        {finished&&<div className="row"><Link to="/achievements">Download course certificate</Link>{course.module&&course.module<30&&<Link className="btn primary" to={'/learn/robotics-module-'+String(course.module+1).padStart(2,'0')}>Next module</Link>}</div>}
       </article><Tutor user={user} course={slug}/></div>
     </div></>
 }

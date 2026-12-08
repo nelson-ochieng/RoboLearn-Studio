@@ -83,3 +83,15 @@ test('opens the Arduino practical and checks the wired analog input',async({page
   await page.getByRole('button',{name:'Run',exact:true}).click()
   await expect(page.getByText('LED off',{exact:true})).toBeVisible()
 })
+
+test('opens the structured robotics programme and its ultrasonic practical',async({page})=>{
+  await page.goto('/robotics')
+  await expect(page.getByRole('heading',{name:'Robotics & Coding Curriculum'})).toBeVisible()
+  await expect(page.getByRole('heading',{name:'Level 6 · Professional robotics'})).toBeVisible()
+  await page.getByRole('link',{name:'11. Sensor principles and sensor families'}).click()
+  await page.getByRole('button',{name:'Module practical and checkpoint',exact:true}).click()
+  await expect(page.getByRole('heading',{name:'How the code works'})).toBeVisible()
+  await expect(page.getByText(/The PDF example uses ECHO D4/)).toBeVisible()
+  await page.getByRole('link',{name:'Open breadboard project'}).click()
+  await expect(page.getByRole('heading',{name:'Electronics workbench'})).toBeVisible()
+})
