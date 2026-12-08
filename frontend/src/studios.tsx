@@ -179,7 +179,7 @@ export function Engineering({robot=false}:{robot?:boolean}) {
     <div className="card"><div ref={container} className="viewport" aria-label="3D chassis view"/>{error && <p role="alert">{error}</p>}
     {robot ? <div className="row"><label>Left wheel speed<input type="range" min="-2" max="2" step=".1" value={left} onChange={e=>setLeft(Number(e.target.value))}/>{left}</label><label>Right wheel speed<input type="range" min="-2" max="2" step=".1" value={right} onChange={e=>setRight(Number(e.target.value))}/>{right}</label><button className="primary" onClick={()=>setRunning(!running)}>{running?'Pause':'Drive'}</button><button onClick={()=>{setRunning(false);setReset(reset+1)}}>Reset position</button></div> :
     <div className="row"><label>Width ({width} mm)<input type="range" min={80} max={250} value={width} onChange={e=>setWidth(Number(e.target.value))}/></label><label>Length ({length} mm)<input type="range" min={80} max={300} value={length} onChange={e=>setLength(Number(e.target.value))}/></label><button onClick={exportDesign}>Export STL</button></div>}</div>
-    {robot && <section className="card mt-4"><h2>Webots controller lab</h2><p>On Windows, run <code>.\scripts\Webots.ps1</code> from the repository. The example drives an e-puck and prints wheel sensor readings.</p></section>}</>
+    {robot && <section className="card mt-4"><h2>Webots controller lab</h2><p>On Windows, run <code>.\scripts\Webots.ps1</code> from the repository. The example drives a differential-drive robot and prints wheel sensor readings.</p></section>}</>
 }
 
 export function Tutor({course,user}:{course?:string;user:User|null}) {

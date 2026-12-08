@@ -11,3 +11,7 @@ For environments with an existing Chromium executable, set `ROBO_TEST_CHROMIUM` 
 - **Certificate is missing.** Verify every lesson in the course has a passing attempt. Only the certificate owner can download the PDF.
 - **Ollama returns unavailable.** Check `ollama list`, the running local server and the model name set before starting FastAPI.
 - **WebGL is unavailable.** Enable hardware acceleration or use the STL export and Webots project without the web view.
+
+To exercise compiled Uno firmware, compile the Blink sketch, set `ROBO_UNO_TEST_HEX` to the absolute path of `Blink.ino.hex`, and run the frontend tests. The optional test asserts both pin transitions and received serial data.
+
+Use `.\scripts\Webots.ps1 -Batch` for a bounded controller run that prints two JSON measurements and exits after the controller completes. The same world also runs interactively.

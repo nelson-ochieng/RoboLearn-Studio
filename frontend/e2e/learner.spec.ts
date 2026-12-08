@@ -48,3 +48,15 @@ test('retains a downloaded lesson pack with the API offline',async({page,context
   await expect(page.getByText(/Showing a downloaded lesson pack/)).toBeVisible()
   await expect(page.getByRole('heading',{name:'GPIO and LEDs'})).toBeVisible()
 })
+
+test('exports chassis geometry and retains local notes',async({page})=>{
+  await page.goto('/engineering')
+  const download=page.waitForEvent('download')
+  await page.getByRole('button',{name:'Export STL'}).click()
+  expect((await download).suggestedFilename()).toBe('robo-chassis-mm.stl')
+  await page.goto('/settings')
+  await page.getByLabel('Offline notes').fill('Wheel diameter measured before assembly.')
+  await page.getByRole('button',{name:'Save notes'}).click()
+  await page.reload()
+  await expect(page.getByLabel('Offline notes')).toHaveValue('Wheel diameter measured before assembly.')
+})

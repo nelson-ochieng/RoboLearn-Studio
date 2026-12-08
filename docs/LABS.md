@@ -23,7 +23,7 @@ For [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation/in
 
 ## Webots
 
-Install [Webots](https://cyberbotics.com/). Run the script or open `labs/webots/worlds/drive.wbt`. The e-puck turns after 50 steps. Its Python controller reads both wheel encoders and writes JSON measurements to the Webots console. If the controller does not start, check the Webots Python command preference and console errors. Simulator dependencies and assets may need internet on first setup.
+Install [Webots](https://cyberbotics.com/). Run the script or open `labs/webots/worlds/drive.wbt`. The differential-drive robot turns after 50 steps. Its Python controller reads both wheel encoders and writes JSON measurements to the Webots console. If the controller does not start, check the Webots Python command preference and console errors. Simulator dependencies and assets may need internet on first setup.
 
 ## Local AI
 

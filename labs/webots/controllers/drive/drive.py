@@ -1,8 +1,10 @@
-"""Drive an e-puck straight, then turn and record simulator sensor readings."""
+"""Drive a differential robot and record Webots physics and sensor readings."""
 import json
-from controller import Robot
+import os
 
-robot = Robot()
+from controller import Supervisor
+
+robot = Supervisor()
 step = int(robot.getBasicTimeStep())
 sensors = []
 motors = []
@@ -14,15 +16,22 @@ for side in ("left", "right"):
     sensor.enable(step)
     sensors.append(sensor)
     motors.append(motor)
+
 for index in range(100):
     if robot.step(step) == -1:
         break
-    if index == 49:
-        motors[0].setVelocity(0.7)
     if index in (49, 99):
         print(json.dumps({
-            "engine": "Webots", "elapsed_seconds": robot.getTime(),
-            "left_wheel_radians": sensors[0].getValue(), "right_wheel_radians": sensors[1].getValue(),
+            "engine": "Webots",
+            "elapsed_seconds": robot.getTime(),
+            "left_wheel_radians": sensors[0].getValue(),
+            "right_wheel_radians": sensors[1].getValue(),
+            "position_metres": robot.getSelf().getPosition(),
         }), flush=True)
+    if index == 49:
+        motors[0].setVelocity(0.7)
+
 for motor in motors:
     motor.setVelocity(0.0)
+if os.getenv("ROBO_WEBOTS_BATCH") == "1":
+    robot.simulationQuit(0)
