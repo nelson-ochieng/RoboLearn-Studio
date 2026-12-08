@@ -48,10 +48,12 @@ export class Uno {
     if (!Number.isInteger(pin) || pin < 0 || pin > 13) throw new Error('Invalid digital pin')
     return pin < 8 ? {port:this.portD,bit:pin} : {port:this.portB,bit:pin-8}
   }
-  led(pin=13) {
+  pinOutput(pin:number):boolean|null {
     const {port,bit}=this.digitalPin(pin)
-    return port.pinState(bit) === PinState.High
+    const state=port.pinState(bit)
+    return state===PinState.High?true:state===PinState.Low?false:null
   }
+  led(pin=13) { return this.pinOutput(pin)===true }
   private syncInput(pin:number) {
     const {port,bit}=this.digitalPin(pin)
     port.setPin(bit,this.external.get(pin) ?? (port.pinState(bit) === PinState.InputPullUp))

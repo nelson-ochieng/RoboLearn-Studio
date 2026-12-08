@@ -3,6 +3,7 @@ import {Link,NavLink,Route,Routes,useNavigate,useParams} from 'react-router-dom'
 import {Award,BookOpen,Bot,Boxes,Calculator,Code2,Cpu,FlaskConical,FolderGit2,Home,Settings as Gear,Target,UserRound} from 'lucide-react'
 import {api,Course,CourseDetail,download,local,Progress,Project,store,User} from './api'
 import {Electronics} from './electronics'
+import {Workbench} from './workbench/bench'
 import {TryExample} from './try-example'
 import {Engineering,Maths,Training,Tutor} from './studios'
 
@@ -59,7 +60,8 @@ export function App() {
       <Route path="/learn/:slug" element={<CoursePage user={user} progress={progress} refresh={refresh}/>}/>
       <Route path="/account" element={<Account onLogin={value=>{setUser(value);navigate('/')}}/>}/>
       <Route path="/programming" element={<><Catalogue courses={courses.filter(c=>c.track==='programming')} progress={progress}/><Programming user={user}/></>}/>
-      <Route path="/electronics" element={<><Electronics/><Catalogue courses={courses.filter(c=>c.track==='electronics')} progress={progress}/></>}/>
+      <Route path="/electronics/workbench" element={<Workbench/>}/>
+      <Route path="/electronics" element={<><Link className="btn primary mb-4" to="/electronics/workbench">Open breadboard workbench</Link><Electronics/><Catalogue courses={courses.filter(c=>c.track==='electronics')} progress={progress}/></>}/>
       <Route path="/robotics" element={<><Engineering key="robot" robot/><Catalogue courses={courses.filter(c=>c.track==='robotics')} progress={progress}/></>}/>
       <Route path="/ai" element={<><h1>AI Academy</h1><Catalogue courses={courses.filter(c=>c.track==='ai')} progress={progress}/><Tutor user={user}/></>}/>
       <Route path="/training" element={<Training user={user}/>}/>
@@ -158,7 +160,8 @@ function CoursePage({user,progress,refresh}:{user:User|null;progress:Progress;re
         <h2>{lesson.title}</h2><p>{lesson.body}</p>
         {lesson.code&&lesson.lab==='javascript'?<TryExample key={course.slug+index} code={lesson.code}/>:lesson.code&&<><h3>Example</h3><pre>{lesson.code}</pre></>}
         <section className="mt-4"><h3>Practical exercise</h3><p>{lesson.practical}</p>
-          {lesson.lab&&labLinks[lesson.lab]&&<Link className="btn primary" to={labLinks[lesson.lab]}>Open practical lab</Link>}
+          {lesson.lab&&labLinks[lesson.lab]&&<div className="row"><Link className="btn primary" to={labLinks[lesson.lab]}>Open practical lab</Link>
+            {['digital','button','analog','distance'].includes(lesson.lab)&&<Link className="btn" to={'/electronics/workbench?project='+(lesson.lab==='digital'?'basic':lesson.lab)}>Build on the breadboard</Link>}</div>}
         </section>
         <section className="mt-4"><h3>Knowledge check</h3>
           {cursor===undefined&&<p>Enrol to submit answers and track your progress.</p>}

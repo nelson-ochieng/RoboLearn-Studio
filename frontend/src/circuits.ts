@@ -46,7 +46,7 @@ export function readIndicator(board:Uno, wiring:Wiring) {
 }
 
 /** HC-SR04 timing model with ideal wires and a single stationary target. */
-export function attachUltrasonic(board:Uno,wiring:Wiring,target:()=>number) {
+export function attachUltrasonic(board:Uno,wiring:Pick<Wiring,'trigger'|'echo'|'sonarPower'|'sonarGround'>,target:()=>number) {
   const {trigger,echo,sonarPower,sonarGround}=wiring
   if(trigger===null||echo===null||trigger===echo||!sonarPower||!sonarGround)return
   board.drivePin(echo,false)

@@ -1,7 +1,7 @@
 param([ValidateSet('Compile','Upload','Monitor')][string]$Action='Compile',
       [ValidateSet('arduino:avr:uno','arduino:avr:mega','arduino:avr:nano','esp32:esp32:esp32','rp2040:rp2040:rpipico')][string]$Board='arduino:avr:uno',
       [string]$Port,
-      [ValidateSet('Blink','ButtonLamp','AnalogAlarm','DistanceAlarm')][string]$Project='Blink')
+      [ValidateSet('Blink','ButtonLamp','AnalogAlarm','DistanceAlarm','TrafficLights','TemperatureMonitor','MotionAlarm','ServoBarrier','MotorDrive','LcdTemperature','ObstacleRobot','LineFollower','SmartHome')][string]$Project='Blink')
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 if (-not (Get-Command arduino-cli -ErrorAction SilentlyContinue)) { throw 'Install Arduino CLI and add it to PATH.' }

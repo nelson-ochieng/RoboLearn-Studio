@@ -28,3 +28,15 @@ table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.45rem;b
 .tutorial-topics button[aria-current=step]{border-color:var(--cyan);color:var(--cyan)}
 .tutorial-pager{justify-content:space-between;margin-top:0;margin-bottom:1.25rem}
 @media(max-width:760px){.tutorial-layout{grid-template-columns:1fr}.tutorial-topics{position:static}.tutorial-topics nav{display:grid}}
+
+.bench-layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:1rem;align-items:start}
+.bench-library{display:grid;gap:.4rem}
+.bench-library button{justify-content:flex-start;text-align:left}
+.bench-panel{min-width:0}
+.bench-canvas{display:block;width:100%;min-height:340px;aspect-ratio:860/520;background:#0b1626;border:1px solid #304962;border-radius:.6rem;touch-action:none;user-select:none}
+.bench-part{cursor:grab}
+.bench-caption,.bench-pin-label{pointer-events:none;font:11px system-ui,sans-serif}
+.bench-pin-label{font-size:8px}
+.bench-terminal{cursor:crosshair}
+.bench-terminal:hover,.bench-terminal:focus{stroke:#ffffff;stroke-width:2}
+@media(max-width:800px){.bench-layout{grid-template-columns:1fr}.bench-library{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.bench-library h2,.bench-library p{grid-column:1/-1}}

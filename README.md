@@ -26,6 +26,10 @@ If Windows blocks local scripts, open the file to review it, then invoke it usin
 
 Start in Learning Paths or open the JavaScript, Arduino, or Robotics tutorial from its academy. Use the topic list or the previous and next controls, run examples, then enrol to record checkpoint results. The Arduino and Robotics tutorials link directly to the matching digital input, analogue sensor, or ultrasonic lab. See [Hardware labs](docs/LABS.md) for the wiring and physical build procedure.
 
+## Interactive breadboard workbench
+
+Open **Electronics Laboratory → Open breadboard workbench**. Place components, wire breadboard holes, check continuity, and run firmware. Thirteen guided practicals cover signals, sensors, displays, and motor controllers. See the [workbench guide](docs/WORKBENCH.md) for supported models and compilation.
+
 ## Tests
 
 ```powershell
