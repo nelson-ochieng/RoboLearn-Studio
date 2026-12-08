@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState} from 'react'
 import {download} from './api'
-import {CheckCircle2,Circle,Play,Pause,RotateCcw,Download,AlertTriangle,ArrowRight,PlugZap} from 'lucide-react'
+import {CheckCircle2,Play,Pause,RotateCcw,Download,AlertTriangle,ArrowRight,PlugZap} from 'lucide-react'
 
 type Wire = {
   id:string;group:string;label:string;from:string;to:string;options:string[]
